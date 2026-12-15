@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ComponentType } from "react";
 import type { FormEvent } from "react";
 import { Plus, Search, Trash2, Pencil, X, LayoutGrid, ListTodo, CalendarDays, CheckCircle2, Circle, Clock3 } from "lucide-react";
 
