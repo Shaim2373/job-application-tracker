@@ -7,6 +7,8 @@ on:
       - "projects/02-kanban-board/**"
       - "projects/03-expense-tracker/**"
       - "projects/04-github-explorer/**"
+      - "projects/05-weather-dashboard/**"
+      - "projects/06-habit-tracker/**"
       - ".github/workflows/portfolio-builds.yml"
   pull_request:
     branches: [main]
@@ -14,6 +16,8 @@ on:
       - "projects/02-kanban-board/**"
       - "projects/03-expense-tracker/**"
       - "projects/04-github-explorer/**"
+      - "projects/05-weather-dashboard/**"
+      - "projects/06-habit-tracker/**"
       - ".github/workflows/portfolio-builds.yml"
   workflow_dispatch:
 
@@ -27,6 +31,8 @@ jobs:
           - projects/02-kanban-board
           - projects/03-expense-tracker
           - projects/04-github-explorer
+          - projects/05-weather-dashboard
+          - projects/06-habit-tracker
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -35,5 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
       - run: npm run build
